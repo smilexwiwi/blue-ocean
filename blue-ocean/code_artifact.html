@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>藍海無畏 | 2026 小琉球島嶼感官適應與海洋共融營</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap');
+        
+        :root {
+            --sea-deep: #0C4A6E;
+            --sea-jelly: #F0FDFA;
+            --sand-warm: #FEF3C7;
+            --accent-teal: #0D9488;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--sea-jelly);
+            color: #1E293B;
+            scroll-behavior: smooth;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(180deg, #0C4A6E 0%, #075985 50%, #F0FDFA 100%);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hover-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px -5px rgba(13, 148, 136, 0.15);
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-morphism py-4 px-6 flex justify-between items-center shadow-md">
+        <div class="flex items-center space-x-2">
+            <div class="w-8 h-8 bg-sky-700 rounded-full flex items-center justify-center text-white font-bold text-xs">ICE</div>
+            <span class="font-bold tracking-wider text-sky-900">藍海無畏 2026</span>
+        </div>
+        <div class="hidden md:flex space-x-8 text-sm font-medium text-sky-800">
+            <a href="#concept" class="hover:text-teal-600 transition">營隊理念</a>
+            <a href="#highlights" class="hover:text-teal-600 transition">五大亮點</a>
+            <a href="#safety" class="hover:text-teal-600 transition">安全保證</a>
+            <a href="#schedule" class="hover:text-teal-600 transition">關鍵日程</a>
+            <a href="#pricing" class="hover:text-teal-600 transition">投資方案</a>
+        </div>
+        <a href="https://forms.gle/ERBNs9YsJGWWrnaBA" target="_blank" rel="noopener noreferrer" class="bg-teal-600 text-white px-5 py-2 rounded-full text-sm font-bold hover:bg-teal-700 transition shadow-md shadow-teal-600/20">立即報名</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-gradient min-h-screen flex flex-col items-center justify-center text-center px-4 pt-24 pb-12">
+        <div class="max-w-4xl fade-in">
+            <p class="text-sky-200 tracking-widest font-bold mb-4 uppercase text-xs md:text-sm">ICE運動 X 跨界身心適應運動</p>
+            <h1 class="text-6xl md:text-8xl font-black text-white mb-6 drop-shadow-xl tracking-wider">
+                藍 海 無 畏
+            </h1>
+            <p class="text-xl md:text-2xl text-white opacity-95 mb-10 leading-relaxed font-light max-w-2xl mx-auto">
+                解構陸地重力，重塑孩子自信的島嶼之旅
+            </p>
+            
+            <div class="bg-white/10 backdrop-blur-md px-8 py-6 rounded-2xl border border-white/20 text-white max-w-xl mx-auto mb-12">
+                <p class="text-sm md:text-base leading-relaxed font-light text-sky-100">
+                    「家裡的孩子在生活中容易緊張、對新環境感到焦慮嗎？<br>
+                    或者，您希望孩子能培養未來最稀缺的<strong class="text-amber-300 font-bold">同理領導力</strong>與<strong class="text-amber-300 font-bold">跨特質協作能力</strong>？」
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <div class="bg-teal-600/30 backdrop-blur-md px-6 py-3 rounded-lg border border-teal-400/40 text-white text-sm font-medium">
+                    🌊 真正的共融生命教育
+                </div>
+                <div class="bg-amber-600/30 backdrop-blur-md px-6 py-3 rounded-lg border border-amber-400/40 text-white text-sm font-medium">
+                    🐢 與海龜共行的感官旅程
+                </div>
+            </div>
+            <div class="mt-16 animate-bounce">
+                <a href="#concept" class="text-white text-sm opacity-60 hover:opacity-100 transition">向下探索大海的秘密</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section 1: Concept -->
+    <section id="concept" class="py-24 px-6 max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <span class="text-teal-600 font-bold text-sm tracking-widest uppercase">Core Concept</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-sky-900 mt-2 mb-6">為什麼選擇海洋？</h2>
+                <p class="text-lg text-slate-600 leading-relaxed mb-6 font-light">
+                    在陸地上，孩子受限於重力與繁雜的社交框架。但在小琉球溫慢平靜的海域裡，這一切都將被重新定義。
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-4 p-5 rounded-2xl bg-white shadow-sm border border-slate-100 hover-card">
+                        <span class="text-3xl">👣</span>
+                        <div>
+                            <h4 class="font-bold text-sky-800 text-lg">解構物理重力</h4>
+                            <p class="text-sm text-slate-500 mt-1">水中無重力環境，讓肢體障礙與觸覺敏感得到最溫柔的緩解。</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4 p-5 rounded-2xl bg-white shadow-sm border border-slate-100 hover-card">
+                        <span class="text-3xl">🤝</span>
+                        <div>
+                            <h4 class="font-bold text-sky-800 text-lg">跨特質協作能力</h4>
+                            <p class="text-sm text-slate-500 mt-1">透過 Buddy 夥伴制，不分一般生與特殊生，共同學習同理與領導。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white p-8 md:p-12 rounded-3xl shadow-xl border-t-8 border-teal-500 relative overflow-hidden">
+                <div class="absolute -right-8 -bottom-8 text-slate-100 text-9xl font-serif select-none">“</div>
+                <p class="text-teal-700 italic font-bold text-xl leading-relaxed mb-6 relative z-10">
+                    「我們不用語言，用身體、眼神與默契對話。」
+                </p>
+                <p class="text-slate-600 leading-relaxed font-light relative z-10">
+                    不論是一般孩子，還是需要更多引導的特殊孩子，我們將在專業引導下，一起赤腳踏浪、跨過礁石、在水下與海龜共游，完成一場真正的共融生命教育。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Safety Dashboard -->
+    <section id="safety" class="bg-sky-900 py-24 text-white overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-teal-400 font-bold text-sm tracking-widest uppercase">Safety & Quality</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2 mb-4">頂級安全規格：極限量的堅持</h2>
+                <p class="text-sky-300 font-light">為了確保每一位孩子，都能獲得最細緻的心理引導與安全照顧</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="chart-container bg-white/5 p-6 rounded-2xl border border-white/10">
+                    <canvas id="safetyChart"></canvas>
+                </div>
+                <div class="space-y-8">
+                    <div class="border-l-4 border-teal-400 pl-6">
+                        <h3 class="text-4xl font-black text-teal-400 mb-2">1 : 2</h3>
+                        <p class="text-xl font-bold">黃金師生配比</p>
+                        <p class="text-sky-200 mt-2 font-light">每 2 位孩子即配置 1 位專業引導教練！全天候陪伴、觀察與情緒調節，讓家長最放心。</p>
+                    </div>
+                    <div class="border-l-4 border-amber-400 pl-6">
+                        <h3 class="text-4xl font-black text-amber-400 mb-2">5 名</h3>
+                        <p class="text-xl font-bold">極限量招生額</p>
+                        <p class="text-sky-200 mt-2 font-light">僅招收 4 組家庭或 6 位孩子（含特殊生與一般生），額滿即絕對不再加開！</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: 5 Highlights -->
+    <section id="highlights" class="py-24 px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-teal-600 font-bold text-sm tracking-widest uppercase">Core Highlights</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-sky-900 mt-2">營隊五大亮點：為什麼這不只是旅行？</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Highlight 1 -->
+                <div class="p-8 rounded-2xl bg-sky-50 border border-sky-100 flex flex-col h-full hover-card relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-sky-200/20 rounded-full -mr-8 -mt-8"></div>
+                    <div class="text-4xl mb-6">🏊‍♂️</div>
+                    <h3 class="text-xl font-bold text-sky-800 mb-4">專業前置減敏</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed flex-grow font-light">
+                        包含陸上體能與試水練習（價值 $6,000）。在 7 月份提供 8 個時段任選，出發前消除恐水感、調整身體結構、與教練建立深厚信任。
+                    </p>
+                    <div class="mt-6 pt-4 border-t border-sky-200/60 text-xs font-bold text-sky-600 uppercase tracking-wider">價值 $6,000</div>
+                </div>
+
+                <!-- Highlight 2 -->
+                <div class="p-8 rounded-2xl bg-teal-50 border border-teal-100 flex flex-col h-full hover-card relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-teal-200/20 rounded-full -mr-8 -mt-8"></div>
+                    <div class="text-4xl mb-6">📈</div>
+                    <h3 class="text-xl font-bold text-teal-800 mb-4">漸進式感官適應</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed flex-grow font-light">
+                        從沙灘赤腳（觸覺減敏）、礁石扶持（平衡訓練）到飯店內水下身體準備。小步快跑設計，挫折感降到最低。
+                    </p>
+                    <div class="mt-6 pt-4 border-t border-teal-200/60 text-xs font-bold text-teal-600 uppercase tracking-wider">小步快跑設計</div>
+                </div>
+
+                <!-- Highlight 3 -->
+                <div class="p-8 rounded-2xl bg-amber-50 border border-amber-100 flex flex-col h-full hover-card relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-amber-200/20 rounded-full -mr-8 -mt-8"></div>
+                    <div class="text-4xl mb-6">🐢</div>
+                    <h3 class="text-xl font-bold text-amber-800 mb-4">彈性分流水下任務</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed flex-grow font-light">
+                        適應良好者出海與海龜共游、執行公民科學任務；對深水有顧慮者，在平平靜水域執行專屬尋寶任務。「場域不同，同樣精彩！」
+                    </p>
+                    <div class="mt-6 pt-4 border-t border-amber-200/60 text-xs font-bold text-amber-600 uppercase tracking-wider">適性適才</div>
+                </div>
+
+                <!-- Highlight 4 -->
+                <div class="p-8 rounded-2xl bg-indigo-50 border border-indigo-100 flex flex-col h-full hover-card relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-indigo-200/20 rounded-full -mr-8 -mt-8"></div>
+                    <div class="text-4xl mb-6">🛒</div>
+                    <h3 class="text-xl font-bold text-indigo-800 mb-4">真實社會情境實踐</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed flex-grow font-light">
+                        島嶼逛街化身為「微預算購物挑戰」！一般生與特殊生共同討論、點餐、結帳，將生活獨立性內化為帶得走的能力。
+                    </p>
+                    <div class="mt-6 pt-4 border-t border-indigo-200/60 text-xs font-bold text-indigo-600 uppercase tracking-wider">社會化訓練</div>
+                </div>
+
+                <!-- Highlight 5 -->
+                <div class="p-8 rounded-2xl bg-rose-50 border border-rose-100 flex flex-col h-full hover-card md:col-span-2 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-rose-200/10 rounded-full -mr-8 -mt-8"></div>
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                        <div class="flex items-center space-x-4">
+                            <span class="text-4xl">💆‍♀️</span>
+                            <h3 class="text-xl font-bold text-rose-800">家長專屬充電計劃</h3>
+                        </div>
+                        <div class="mt-2 md:mt-0 flex items-center space-x-2">
+                            <span class="text-xs font-bold text-rose-500 uppercase tracking-wider bg-rose-100 px-2 py-1 rounded">價值 $1,600</span>
+                            <span class="bg-rose-500 text-white text-[10px] px-2 py-1 rounded font-bold">陪同限定</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed font-light flex-grow">
+                        孩子的成長交給我們，家長的辛苦我們來照顧！凡報名一起前往的家長，營隊後附贈 1 次（1小時）專屬的「結構調整」身體保養，幫您徹底釋放日常照顧的壓力。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Timeline -->
+    <section id="schedule" class="py-24 bg-sky-50 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-teal-600 font-bold text-sm tracking-widest uppercase">Camp Timeline</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-sky-900 mt-2">營隊關鍵日程表</h2>
+            </div>
+            
+            <div class="relative space-y-12">
+                <!-- Vertical Line -->
+                <div class="absolute left-4 md:left-1/2 h-full w-1 bg-sky-200 -translate-x-1/2"></div>
+                
+                <!-- Date 1 -->
+                <div class="relative flex flex-col md:flex-row items-center">
+                    <div class="flex-1 md:text-right md:pr-12 mb-4 md:mb-0">
+                        <h4 class="text-xl font-bold text-sky-900">招生與早鳥期</h4>
+                        <p class="text-slate-500 text-sm mt-1">06/05 – 07/05 (僅五名)</p>
+                        <p class="text-amber-600 font-bold text-xs mt-1">✨ 06/15 前報名現省 $1,000</p>
+                    </div>
+                    <div class="absolute left-4 md:left-1/2 w-8 h-8 bg-sky-600 rounded-full border-4 border-white -translate-x-1/2 z-10"></div>
+                    <div class="flex-1 md:pl-12"></div>
+                </div>
+
+                <!-- Date 2 -->
+                <div class="relative flex flex-col md:flex-row items-center">
+                    <div class="flex-1"></div>
+                    <div class="absolute left-4 md:left-1/2 w-8 h-8 bg-sky-400 rounded-full border-4 border-white -translate-x-1/2 z-10"></div>
+                    <div class="flex-1 md:pl-12">
+                        <h4 class="text-xl font-bold text-sky-900">線下說明會</h4>
+                        <p class="text-slate-500 text-sm mt-1">07/05 (日)</p>
+                        <p class="text-slate-600 text-xs mt-2 leading-relaxed">安全性說明、衣具準備、歷年精彩影片分享與親子簡單互動遊戲</p>
+                    </div>
+                </div>
+
+                <!-- Date 3 -->
+                <div class="relative flex flex-col md:flex-row items-center">
+                    <div class="flex-1 md:text-right md:pr-12 mb-4 md:mb-0">
+                        <h4 class="text-xl font-bold text-sky-900">陸上體能試水練習</h4>
+                        <p class="text-slate-500 text-sm mt-1">7/10、7/11、7/14、7/17、7/18、7/21、7/24、7/25 (任選 4 堂)</p>
+                        <div class="text-slate-600 text-xs mt-2 space-y-1 leading-relaxed">
+                            <p class="text-amber-700 font-medium">*無法指定教練、未使用不得要求退費</p>
+                            <p>*詳細時間，報名後加入群組依官方公告為主</p>
+                        </div>
+                    </div>
+                    <div class="absolute left-4 md:left-1/2 w-8 h-8 bg-teal-500 rounded-full border-4 border-white -translate-x-1/2 z-10"></div>
+                    <div class="flex-1 md:pl-12"></div>
+                </div>
+
+                <!-- Date 4 -->
+                <div class="relative flex flex-col md:flex-row items-center">
+                    <div class="flex-1"></div>
+                    <div class="absolute left-4 md:left-1/2 w-8 h-8 bg-amber-500 rounded-full border-4 border-white -translate-x-1/2 z-10"></div>
+                    <div class="flex-1 md:pl-12">
+                        <h4 class="text-xl font-bold text-sky-900 font-black">小琉球正期營隊</h4>
+                        <p class="text-slate-500 text-sm mt-1">08/01 (六) – 08/03 (一)</p>
+                        <p class="text-amber-700 font-bold text-xs mt-1">🚀 三天兩夜藍海蛻變之旅啟航！</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Target & Safety -->
+    <section class="py-16 px-6 bg-white border-b border-slate-100">
+        <div class="max-w-4xl mx-auto bg-amber-50/50 rounded-3xl p-8 border border-amber-100 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="flex items-center space-x-4">
+                <span class="text-4xl">👥</span>
+                <div>
+                    <h3 class="text-xl font-bold text-slate-800">招生對象與安全規範</h3>
+                    <p class="text-slate-500 text-sm mt-1">適合 8 歲以上一般孩童、特殊需求孩童</p>
+                </div>
+            </div>
+            <div class="bg-white px-6 py-4 rounded-xl border border-amber-200/60 max-w-md">
+                <p class="text-xs text-amber-800 leading-relaxed">
+                    <strong class="font-bold">⚠️ 安全規範：</strong>為確保安全與生活品質，如孩子目前無法獨立洗澡，需請家長一同報名陪同前往。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Pricing -->
+    <section id="pricing" class="py-24 px-6 bg-white">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-teal-600 font-bold text-sm tracking-widest uppercase">Pricing Plans</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-sky-900 mt-2">投資孩子的生命寬度</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 items-stretch">
+                <!-- Child Card -->
+                <div class="border-2 border-sky-100 rounded-3xl p-8 hover-card bg-white flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold text-sky-900 mb-2">孩童報名</h3>
+                        <p class="text-slate-500 text-sm mb-6">開啟解構重力的藍海冒險</p>
+                        <div class="mb-8">
+                            <div class="text-slate-400 line-through text-sm">原價 NT$ 33,000</div>
+                            <div class="text-4xl font-black text-sky-600">NT$ 32,000 <span class="text-sm font-normal">/位</span></div>
+                            <div class="mt-2 inline-block bg-amber-100 text-amber-700 text-xs px-2.5 py-1 rounded-md font-bold">6/15 前早鳥 / 手足同行優惠</div>
+                        </div>
+                        <ul class="space-y-3.5 text-sm text-slate-600 mb-8 border-t border-slate-100 pt-6">
+                            <li class="flex items-start"><span class="text-teal-500 mr-2 font-bold">✓</span> <span>台北來回交通船票、島嶼住宿與餐食</span></li>
+                            <li class="flex items-start"><span class="text-teal-500 mr-2 font-bold">✓</span> <span>全套精良潛水裝備與高規格專業教練費</span></li>
+                            <li class="flex items-start font-bold text-sky-700"><span class="text-teal-500 mr-2 font-bold">✓</span> <span>4 堂前置體能試水練習 (市價 $6,000)</span></li>
+                            <li class="flex items-start"><span class="text-teal-500 mr-2 font-bold">✓</span> <span>專屬手作課程材料費與高額保險</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Parent Card -->
+                <div class="border-2 border-teal-100 rounded-3xl p-8 hover-card bg-white flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-2xl font-bold text-teal-900">家長一同參與</h3>
+                            <span class="bg-teal-50 text-teal-700 text-[10px] px-2 py-0.5 rounded border border-teal-200">強力推薦</span>
+                        </div>
+                        <p class="text-slate-500 text-sm mb-6">共享成長與深度身心充電</p>
+                        <div class="mb-8">
+                            <div class="text-4xl font-black text-teal-600">NT$ 20,000 <span class="text-sm font-normal">/位</span></div>
+                            <div class="mt-2 inline-block bg-emerald-50 text-emerald-700 text-xs px-2.5 py-1 rounded-md font-bold">共同參與所有活動、含潛水體驗</div>
+                        </div>
+                        <ul class="space-y-3.5 text-sm text-slate-600 mb-8 border-t border-slate-100 pt-6">
+                            <li class="flex items-start"><span class="text-teal-500 mr-2 font-bold">✓</span> <span>全程精緻餐食、交通與三天兩夜住宿</span></li>
+                            <li class="flex items-start"><span class="text-teal-500 mr-2 font-bold">✓</span> <span>專屬潛水教練帶領與重裝備使用 (含在內)</span></li>
+                            <li class="flex items-start font-bold text-rose-600"><span class="text-teal-500 mr-2 font-bold">✓</span> <span>營後贈 身體保養-結構調整課程  1 堂</span></li>
+                            <li class="flex items-start text-teal-700 font-medium"><span class="text-teal-500 mr-2 font-bold">ℹ</span> <span>不參加潛水者：現折 - NT$ 3,500</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two-stage payment with prepay incentive -->
+            <div class="mt-12 bg-sky-50 rounded-2xl p-8 border border-sky-100 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <span class="bg-sky-200 text-sky-800 text-[11px] px-2.5 py-1 rounded-full font-bold uppercase tracking-wider">Payment Incentive</span>
+                    <h4 class="text-xl font-bold text-sky-900 mt-2">💳 分兩階段繳費更安心</h4>
+                    <p class="text-slate-500 text-sm mt-1">兩階段付款：訂金 50% 鎖位 ➔ 尾款 50% (07/12 前完成)</p>
+                </div>
+                <div class="bg-amber-100/80 border border-amber-200 p-4 rounded-xl text-center md:text-right max-w-sm">
+                    <p class="text-amber-900 font-bold text-sm">🔥 報名即一次付清限時加贈！</p>
+                    <p class="text-slate-600 text-xs mt-1">報名時選擇一次付清者，加贈一堂「結構調整課程」 (價值 $1,600)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section id="cta" class="py-28 bg-sky-900 text-white text-center px-6 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(13,148,136,0.15)_0%,transparent_100%)]"></div>
+        <div class="max-w-3xl mx-auto relative z-10">
+            <h2 class="text-4xl md:text-5xl font-black mb-8 tracking-wide">聽海的聲音，找回勇氣</h2>
+            <p class="text-sky-200 text-lg mb-12 font-light leading-relaxed">
+                每 2 位孩子就有一位專業引導教練，頂級的安全規格，全台僅 6 個珍貴席次。這一次，讓我們在蔚藍的小琉球，見證孩子的生命蛻變。
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 max-w-2xl mx-auto">
+                <a href="https://forms.gle/ERBNs9YsJGWWrnaBA" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-amber-400 text-sky-950 px-10 py-5 rounded-full text-xl font-black hover:bg-amber-300 transform hover:scale-105 transition shadow-2xl shadow-amber-400/20 text-center block">
+                    立即填寫報名表單
+                </a>
+                <a href="https://www.facebook.com/icefitness77/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-blue-600 text-white px-10 py-5 rounded-full text-xl font-black hover:bg-blue-500 transform hover:scale-105 transition shadow-2xl shadow-blue-600/20 flex items-center justify-center gap-2 text-center">
+                    <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    有問題？FB 立即提問
+                </a>
+            </div>
+            
+            <p class="mt-6 text-sky-400 text-sm">
+                填表後將由專業引導員電話與您進行初步諮詢，或直接私訊 FB 粉專與我們聊聊！
+            </p>
+        </div>
+    </section>
+
+    <!-- Floating QA & Register Widget -->
+    <div class="fixed bottom-6 right-6 z-40 flex flex-col space-y-3">
+        <a href="https://www.facebook.com/icefitness77/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 text-white p-4 rounded-full shadow-2xl hover:bg-blue-500 hover:scale-110 transition-all duration-300 flex items-center justify-center group" title="FB 諮詢問題">
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            <span class="max-w-0 overflow-hidden group-hover:max-w-xs group-hover:ml-2 transition-all duration-300 ease-in-out whitespace-nowrap text-sm font-bold">問題提問</span>
+        </a>
+        <a href="https://forms.gle/ERBNs9YsJGWWrnaBA" target="_blank" rel="noopener noreferrer" class="bg-amber-400 text-sky-950 p-4 rounded-full shadow-2xl hover:bg-amber-300 hover:scale-110 transition-all duration-300 flex items-center justify-center group" title="立即報名">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+            <span class="max-w-0 overflow-hidden group-hover:max-w-xs group-hover:ml-2 transition-all duration-300 ease-in-out whitespace-nowrap text-sm font-bold">立即報名</span>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-slate-900 text-slate-500 text-center text-sm px-6 border-t border-slate-800">
+        <p class="mb-4">© 2026 ICE Wellness 跨界身心適應計畫 - 藍海無畏營隊</p>
+        <p class="max-w-2xl mx-auto text-xs leading-relaxed">本營隊所有水下活動皆由專業 PADI 教練與情緒引導員共同執行，確保最高安全規範。由於名額極度稀缺，將依填表順序優先聯絡諮詢。</p>
+    </footer>
+
+    <script>
+        // Safety Chart Implementation
+        const ctx = document.getElementById('safetyChart').getContext('2d');
+        const safetyChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['教練人數', '學員人數'],
+                datasets: [{
+                    data: [1, 2],
+                    backgroundColor: ['#0D9488', '#38BDF8'],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: '#CBD5E1',
+                            font: { size: 14, family: 'Noto Sans TC' }
+                        }
+                    },
+                    tooltip: {
+                        enabled: true,
+                        callbacks: {
+                            label: function(context) {
+                                return context.label + ': ' + context.raw;
+                            }
+                        }
+                    }
+                },
+                cutout: '72%'
+            }
+        });
+
+        // Simple smooth scroll and intersection observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
